@@ -6,5 +6,5 @@ RUN apk add --no-cache nginx gettext ca-certificates
 COPY --from=xray /usr/bin/xray /usr/local/bin/xray
 COPY index.html /usr/share/nginx/html/index.html
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
